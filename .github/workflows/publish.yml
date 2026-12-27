@@ -1,0 +1,15 @@
+name: publish-normal
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat part-* > StarDeck-Setup-1.15.32.exe
+          sha256sum StarDeck-Setup-1.15.32.exe
+          gh release upload v1.15.32 StarDeck-Setup-1.15.32.exe --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
