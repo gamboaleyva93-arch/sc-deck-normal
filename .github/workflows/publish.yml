@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cat part-* > StarDeck-Setup-1.15.35.exe && sha256sum StarDeck-Setup-1.15.35.exe
+      - run: cat part-* > StarDeck-Setup-1.15.36.exe && sha256sum StarDeck-Setup-1.15.36.exe
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v1.15.35 StarDeck-Setup-1.15.35.exe --clobber
+        run: gh release upload v1.15.36 StarDeck-Setup-1.15.36.exe --clobber
