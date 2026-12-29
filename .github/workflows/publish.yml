@@ -10,5 +10,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: cat part-* > StarDeck-Setup-1.15.43.exe && echo "277e229bbeed46336f3e9148df70e68d2122e40f5d7f10791c02f3edbd9b0392  StarDeck-Setup-1.15.43.exe" | sha256sum -c -
       - env:
-GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload v1.15.43 StarDeck-Setup-1.15.43.exe --clobber
